@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quote of the Day</title>
+<style>
+  body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+    background-size: cover;
+    color: #00f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+  }
+  .quote-container {
+    background: rgba(255,255,255,0.2);
+    padding: 30px 20px;
+    border-radius: 15px;
+    max-width: 800px;
+    backdrop-filter: blur(5px);
+  }
+  .quote span {
+    opacity: 0;
+    display: inline-block;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s forwards;
+  }
+  @keyframes fadeInUp {
+    to {
+      opacity:1;
+      transform: translateY(0);
+    }
+  }
+  .author {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="quote-container">
+  <div class="quote" id="quote"></div>
+  <div class="author" id="author"></div>
+</div>
+
+<script>
+const quotes = [
+  {text:"The only limit to our realization of tomorrow is our doubts of today.", author:"Franklin D. Roosevelt"},
+  {text:"Do what you can, with what you have, where you are.", author:"Theodore Roosevelt"},
+  {text:"Success is not final, failure is not fatal: It is the courage to continue that counts.", author:"Winston Churchill"},
+  {text:"Happiness is not something ready made. It comes from your own actions.", author:"Dalai Lama"},
+  {text:"Believe you can and you're halfway there.", author:"Theodore Roosevelt"},
+];
+
+function displayQuote() {
+  const index = Math.floor(Math.random() * quotes.length);
+  const q = quotes[index];
+  const quoteEl = document.getElementById('quote');
+  const authorEl = document.getElementById('author');
+  quoteEl.innerHTML = '';
+  authorEl.textContent = '';
+
+  q.text.split('').forEach((char,i)=>{
+    const span = document.createElement('span');
+    span.textContent = char === ' ' ? '\u00A0' : char;
+    span.style.animationDelay = `${i*0.05}s`;
+    quoteEl.appendChild(span);
+  });
+
+  authorEl.textContent = `– ${q.author}`;
+}
+
+// Display a new quote immediately
+displayQuote();
+
+// Change quote every hour
+setInterval(displayQuote, 3600000); // 3600000 ms = 1 hour
+</script>
+
+</body>
+</html>
